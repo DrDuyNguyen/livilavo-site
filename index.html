@@ -6,6 +6,8 @@
 <title>Livilavo · Doctor-reviewed explainer videos for patients</title>
 <meta name="description" content="Livilavo is an early-stage project that uses Claude to turn medical topics into short, illustrated explainer videos for patients and families in Vietnam. Every video is reviewed by a doctor before it is published.">
 <meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://livilavo.click/">
+<link rel="sitemap" type="application/xml" href="https://livilavo.click/sitemap.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M26 14h12v12h12v12H38v12H26V38H14V26h12z' fill='%23ffffff'/%3E%3Cpath d='M29 27l10 5-10 5z' fill='%230f766e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,6 +91,16 @@
   .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .video-card h3{margin:0;padding:14px 18px 16px;font-size:16px;font-weight:600;line-height:1.45}
   .channel-link{margin:32px 0 0;text-align:center}
+  .note-card{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:22px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(15,42,51,.04)}
+  .note-card:hover{color:inherit;border-color:#b7d4d2}
+  .note-card img{width:100%;height:100%;object-fit:cover;display:block;min-height:170px}
+  .note-card .body{padding:18px 20px 18px 0}
+  .note-card h3{margin:8px 0;font-size:20px;color:var(--ink)}
+  .note-card p{margin:0 0 8px;color:var(--muted)}
+  @media (max-width:760px){
+    .note-card{grid-template-columns:1fr}
+    .note-card .body{padding:0 18px 18px}
+  }
 
   /* Steps */
   .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:step;list-style:none;margin:0;padding:0}
@@ -201,6 +213,7 @@
         <li><a href="#why">Why</a></li>
         <li><a href="#status">Status</a></li>
         <li><a href="#founder">Founder</a></li>
+        <li><a href="blog/">Notes · Bài viết</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -433,7 +446,32 @@
     </div>
   </section>
 
-  <!-- 7. CONTACT -->
+  <!-- 7. NOTES -->
+  <section id="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Notes</span>
+        <h2 id="notes-title">AI notes and tutorials</h2>
+        <p class="h2-vi" lang="vi">Ghi chú và hướng dẫn làm với AI</p>
+        <p>Alongside the medical videos, we publish honest build notes. The first tutorial remakes a viral 8-prompt 3D game workflow as a low-poly Hanoi Old Quarter motorbike race.</p>
+        <p class="vi" lang="vi">Ngoài video y khoa, chúng tôi ghi lại quá trình làm thật với AI. Bài đầu tiên làm lại bộ 8 prompt viral thành game đua xe máy phố cổ Hà Nội, bản low-poly chơi trên trình duyệt.</p>
+      </div>
+      <a class="note-card" href="blog/pho-co-moto-8-prompt/">
+        <img src="blog/pho-co-moto-8-prompt/img/og.jpg" alt="Phố Cổ Moto" width="1200" height="630">
+        <div class="body">
+          <span class="tag">Tutorial · @NewPews</span>
+          <h3 lang="vi">8 prompt làm game 3D Phố Cổ Moto</h3>
+          <p lang="vi">Làm thật từng bước, ghi cả chỗ hỏng. Bản dựng chạy bằng Grok, không phải Claude Opus. Có prompt copy được và link chơi thử.</p>
+          <p>Read the Vietnamese tutorial · <span lang="vi">Đọc bài hướng dẫn</span></p>
+        </div>
+      </a>
+      <p class="channel-link">
+        <a class="btn ghost" href="blog/">All notes <span class="vi" lang="vi">/ Tất cả bài viết</span></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT -->
   <section id="contact" class="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="sec-head">
@@ -451,12 +489,12 @@
   </section>
 </main>
 
-<!-- 8. FOOTER -->
+<!-- 9. FOOTER -->
 <footer>
   <div class="wrap">
     <div class="foot">
       <div>
-        <p>© 2026 Livilavo · Founder: <span lang="vi">Bác sĩ Nguyễn Đình Duy</span> · <a href="https://youtube.com/@bsnguyendinhduy" target="_blank" rel="noopener">Watch our doctor-led medical videos on YouTube<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <p>© 2026 Livilavo · Founder: <span lang="vi">Bác sĩ Nguyễn Đình Duy</span> · <a href="https://youtube.com/@bsnguyendinhduy" target="_blank" rel="noopener">Watch our doctor-led medical videos on YouTube<span class="sr-only"> (opens in a new tab)</span></a> · <a href="blog/">Notes · Bài viết</a></p>
         <p class="vi" lang="vi">Người sáng lập: Bác sĩ Nguyễn Đình Duy · Xem các video y khoa do bác sĩ thực hiện trên YouTube</p>
       </div>
       <div>
