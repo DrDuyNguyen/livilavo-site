@@ -1,475 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Livilavo · Doctor-reviewed explainer videos for patients</title>
-<meta name="description" content="Livilavo is an early-stage project that uses Claude to turn medical topics into short, illustrated explainer videos for patients and families in Vietnam. Every video is reviewed by a doctor before it is published.">
-<meta name="theme-color" content="#0f766e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M26 14h12v12h12v12H38v12H26V38H14V26h12z' fill='%23ffffff'/%3E%3Cpath d='M29 27l10 5-10 5z' fill='%230f766e'/%3E%3C/svg%3E">
+<title>Livilavo</title>
+<meta name="description" content="Hoạt hình, nhạc thiếu nhi tiếng Anh, game, phần mềm và ứng dụng của Livilavo.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Livilavo">
+<meta property="og:description" content="Hoạt hình, nhạc thiếu nhi tiếng Anh, game, phần mềm và ứng dụng của Livilavo.">
+<meta property="og:url" content="https://livilavo.click/">
+<meta property="og:image" content="https://livilavo.click/img/chia-se.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310242b'/%3E%3Cpath d='M15 13h10v28h15v10H15z' fill='%23fff'/%3E%3Cpath d='M33 14l18 10.5-18 10.5z' fill='%23ff7a45'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --teal:#0f766e; --teal-dark:#115e59; --teal-soft:#e6f4f2;
-    --sky:#e8f3fb; --ink:#0f2a33; --muted:#4b6470; --line:#d7e6e8; --bg:#f7fbfb; --white:#fff;
-    --amber:#b45309; --amber-soft:#fef3e2; --yt:#c4302b; --yt-dark:#a52824;
-    --focus:#0369a1;
-    --radius:16px;
-  }
-  *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-  body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;overflow-wrap:break-word}
-  img,svg,iframe{max-width:100%}
-  a{color:var(--teal-dark)}
-  a:hover{color:var(--teal)}
-  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
-  .skip:focus{top:12px;color:#fff}
-  .vi{color:var(--muted)}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-
-  /* Header */
-  header.top{position:sticky;top:0;z-index:50;background:rgba(247,251,251,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;flex-shrink:0}
-  .brand:hover{color:var(--ink)}
-  .brand svg{width:32px;height:32px}
-  .nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0}
-  .nav ul a{display:block;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;padding:8px 12px;border-radius:10px}
-  .nav ul a:hover{color:var(--teal-dark);background:var(--teal-soft)}
-  .nav ul li:first-child a{color:var(--teal-dark);font-weight:600}
-  section[id]{scroll-margin-top:80px}
-
-  /* Buttons */
-  .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px;line-height:1.3;border:1.5px solid transparent;transition:background .15s,color .15s}
-  .btn.primary{background:var(--teal);color:#fff}
-  .btn.primary:hover{background:var(--teal-dark);color:#fff}
-  .btn.ghost{border-color:var(--teal);color:var(--teal-dark);background:var(--white)}
-  .btn.ghost:hover{background:var(--teal-soft)}
-  .btn.big{padding:15px 26px;font-size:17px;box-shadow:0 8px 22px rgba(15,118,110,.28)}
-  .btn.yt{background:var(--yt);color:#fff}
-  .btn.yt:hover{background:var(--yt-dark);color:#fff}
-  .btn svg{width:18px;height:18px;flex-shrink:0}
-
-  /* Hero */
-  .hero{padding:72px 0 64px;background:linear-gradient(180deg,var(--sky) 0%,var(--bg) 100%)}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
-  .tag{display:inline-block;background:var(--teal-soft);color:var(--teal-dark);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;letter-spacing:.02em}
-  .tag .vi{color:var(--teal-dark);font-weight:500}
-  h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:18px 0 8px;letter-spacing:-.02em}
-  h1 span{color:var(--teal)}
-  .h1-vi{font-size:clamp(17px,2.4vw,21px);font-weight:600;color:var(--teal-dark);margin:0 0 18px}
-  .lead{font-size:18px;color:var(--muted);margin:0 0 10px}
-  .lead-vi{font-size:16px;color:var(--muted);margin:0 0 28px;font-style:italic}
-  .card-illu{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(15,118,110,.08)}
-  .hero-player{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--ink)}
-  .hero-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px}
-  .illu-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px;color:var(--muted)}
-  .badge{display:inline-flex;align-items:center;gap:6px;background:var(--teal-soft);color:var(--teal-dark);font-weight:600;font-size:13px;padding:4px 10px;border-radius:999px}
-
-  /* Sections */
-  section{padding:72px 0}
-  .alt{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .sec-head{max-width:760px;margin-bottom:36px}
-  .eyebrow{display:block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--teal-dark);margin-bottom:8px}
-  .sec-head h2{font-size:clamp(25px,3.4vw,32px);line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
-  .sec-head .h2-vi{font-size:clamp(17px,2.2vw,20px);font-weight:600;color:var(--teal-dark);margin:0 0 14px}
-  .sec-head p{margin:0 0 6px;color:var(--muted)}
-  .sec-head p.vi{font-style:italic;font-size:15px}
-
-  /* Videos */
-  .video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
-  .video-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(15,42,51,.04)}
-  .video-frame{position:relative;aspect-ratio:16/9;background:var(--ink);width:100%}
-  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .video-card h3{margin:0;padding:14px 18px 16px;font-size:16px;font-weight:600;line-height:1.45}
-  .channel-link{margin:32px 0 0;text-align:center}
-
-  /* Steps */
-  .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:step;list-style:none;margin:0;padding:0}
-  .step{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;position:relative}
-  .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--teal);color:#fff;font-weight:700;margin-bottom:12px}
-  .step.review{background:var(--amber-soft);border:2px solid var(--amber);box-shadow:0 8px 22px rgba(180,83,9,.14)}
-  .step.review::before{background:var(--amber)}
-  .step .flag{position:absolute;top:18px;right:14px;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--amber)}
-  .step .flag svg{width:16px;height:16px}
-  .step h3{font-size:16px;margin:0 0 2px}
-  .step .t-vi{font-size:14px;font-weight:600;color:var(--teal-dark);margin:0 0 10px}
-  .step.review .t-vi{color:var(--amber)}
-  .step p{font-size:14px;color:var(--muted);margin:0 0 8px}
-  .step p.vi{font-size:13px;font-style:italic;margin:0}
-  .step.review p{color:#5b3a12}
-
-  /* Why */
-  .why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  .why-item{padding:24px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line)}
-  .why-item .ico{width:44px;height:44px;border-radius:12px;background:var(--teal-soft);display:grid;place-items:center;margin-bottom:14px}
-  .why-item .ico svg{width:24px;height:24px}
-  .why-item h3{margin:0 0 2px;font-size:17px}
-  .why-item .t-vi{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--teal-dark)}
-  .why-item p{margin:0 0 8px;color:var(--muted);font-size:15px}
-  .why-item p.vi{font-size:14px;font-style:italic;margin:0}
-
-  /* Status */
-  .status-box{background:var(--teal-soft);border-radius:20px;padding:32px;border:1px solid #cbe7e2}
-  .status-box h3{margin:0 0 10px;font-size:18px}
-  .status-box ul{margin:0;padding-left:20px}
-  .status-box li{margin-bottom:6px}
-  .status-box .vi{margin-top:22px;padding-top:22px;border-top:1px solid #c3e2dc}
-  .status-box .vi h3{color:var(--teal-dark)}
-  .status-box .vi li{color:var(--muted)}
-  .note{margin-top:20px;display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:16px 18px;font-size:14px;color:var(--ink)}
-  .note svg{width:22px;height:22px;flex-shrink:0;margin-top:2px}
-  .note p{margin:0}
-  .note p.vi{margin-top:4px;color:var(--muted)}
-
-  /* Founder */
-  .founder-box{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:32px}
-  .founder-box h2{font-size:clamp(23px,3vw,28px);margin:12px 0 10px}
-  .founder-box p{margin:0 0 8px;color:var(--ink)}
-  .founder-box p.vi{color:var(--muted);font-style:italic;margin-bottom:18px}
-  .avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#0f766e,#14b8a6);display:grid;place-items:center}
-  .avatar svg{width:70px;height:70px}
-  .avatar{overflow:hidden;border:3px solid #fff;box-shadow:0 6px 18px rgba(15,118,110,.25)}
-  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-  .btn-vi{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
-
-  /* Contact */
-  .contact{text-align:center}
-  .contact .sec-head{margin:0 auto 8px}
-  .mail{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:clamp(17px,2.6vw,20px);font-weight:600;text-decoration:none;background:var(--teal);color:#fff;padding:14px 24px;border-radius:14px;max-width:100%;word-break:break-all}
-  .mail:hover{background:var(--teal-dark);color:#fff}
-  .mail svg{width:22px;height:22px;flex-shrink:0}
-
-  /* Footer */
-  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
-  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
-  .foot p{margin:0}
-  .foot .vi{font-size:13px}
-  .credit{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px}
-  .credit p{margin:0}
-
-  @media (max-width:980px){
-    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .step.review{grid-column:span 2}
-  }
-  @media (max-width:900px){
-    .hero-grid{grid-template-columns:1fr;gap:36px}
-    .why-grid{grid-template-columns:1fr}
-    .video-grid{grid-template-columns:1fr}
-  }
-  @media (max-width:760px){
-    .nav{flex-direction:column;align-items:stretch;gap:6px;padding:10px 0}
-    .nav ul{justify-content:flex-start;gap:2px}
-    .nav ul a{padding:6px 10px;font-size:14px}
-    section[id]{scroll-margin-top:130px}
-  }
-  @media (max-width:560px){
-    .wrap{padding:0 16px}
-    .steps{grid-template-columns:1fr}
-    .step.review{grid-column:auto}
-    .hero{padding:44px 0 40px}
-    section{padding:52px 0}
-    .status-box,.founder-box{padding:22px}
-    .founder-box{grid-template-columns:1fr}
-    .avatar{width:88px;height:88px}
-    .avatar svg{width:52px;height:52px}
-    .btns .btn{flex:1 1 100%}
-    .lead{font-size:17px}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="bo-qua" href="#noi-dung"><span class="vi">Chuyển đến nội dung</span><span class="en" lang="en">Skip to content</span></a>
 
-<a class="skip" href="#main">Skip to content · <span lang="vi">Chuyển đến nội dung</span></a>
-
-<header class="top">
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Livilavo – home">
-      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0f766e"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#fff"/><path d="M29 27l10 5-10 5z" fill="#0f766e"/></svg>
-      Livilavo
-    </a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#videos">Videos</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#why">Why</a></li>
-        <li><a href="#status">Status</a></li>
-        <li><a href="#founder">Founder</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+<header class="tren">
+  <div class="khung">
+    <a class="logo" href="#trang-chu"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10242b"/><path d="M15 13h10v28h15v10H15z" fill="#fff"/><path d="M33 14l18 10.5-18 10.5z" fill="#ff7a45"/></svg>Livilavo</a>
+    <nav aria-label="Livilavo">
+      <a href="#trang-chu" data-tab="trang-chu"><span class="vi">Trang chủ</span><span class="en" lang="en">Home</span></a>
+      <a href="#cartoons" data-tab="cartoons">Cartoons</a>
+      <a href="#kid-songs" data-tab="kid-songs">Kid Songs</a>
+      <a href="#games" data-tab="games">Games</a>
+      <a href="#softwares" data-tab="softwares">Softwares</a>
+      <a href="#mobile-apps" data-tab="mobile-apps">Mobile Apps</a>
+      <a href="#ai-products" data-tab="ai-products">Other AI Products</a>
     </nav>
+    <button id="doi-tieng" type="button"><span class="vi" lang="en">English</span><span class="en" lang="vi">Tiếng Việt</span></button>
   </div>
 </header>
 
-<main id="main" tabindex="-1">
+<main id="noi-dung" tabindex="-1">
 
-  <!-- 1. HERO -->
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="tag">Early-stage project · Founded 2026 <span class="vi" lang="vi">· Dự án giai đoạn đầu · Thành lập năm 2026</span></span>
-        <h1 id="hero-title">Doctor-reviewed <span>explainer videos</span> for patients</h1>
-        <p class="h1-vi" lang="vi">Video giải thích y khoa cho bệnh nhân, được bác sĩ kiểm duyệt</p>
-        <p class="lead">Livilavo uses Claude to turn medical topics into short, illustrated videos that help patients and families in Vietnam understand their conditions and treatments. A doctor reviews every video before it is published.</p>
-        <p class="lead-vi" lang="vi">Livilavo dùng Claude để biến các chủ đề y khoa thành video minh họa ngắn, giúp bệnh nhân và gia đình tại Việt Nam hiểu rõ bệnh và cách điều trị. Mọi video đều được bác sĩ kiểm duyệt trước khi phát hành.</p>
-        <div class="btns">
-          <a class="btn primary big" href="#videos">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>
-            <span><span lang="vi">Xem video</span> / Watch our videos</span>
-          </a>
-          <a class="btn ghost" href="#how">How it works <span class="vi" lang="vi">/ Cách hoạt động</span></a>
-          <a class="btn ghost" href="mailto:admin@livilavo.click">Contact us <span class="vi" lang="vi">/ Liên hệ</span></a>
-        </div>
-      </div>
-      <div class="card-illu">
-        <div class="hero-player">
-          <iframe src="https://www.youtube-nocookie.com/embed/K51wmm9kqfM" title="Ung thư gan cập nhật 2026: Chẩn đoán, điều trị mới nhất" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-        <div class="illu-meta">
-          <span>Short video · Vietnamese</span>
-          <span class="badge">✓ Doctor-reviewed</span>
-        </div>
-      </div>
+  <!-- ===== TRANG CHỦ ===== -->
+  <div class="trang" id="trang-chu">
+    <h1 class="an">Livilavo</h1>
+    <div class="cac-o">
+      <a class="cartoons" href="#cartoons"><img src="img/mismatchies.jpg" alt="" width="2000" height="729"><b>Cartoons</b></a>
+      <a class="kid-songs" href="#kid-songs"><img src="img/yt/7QoEWnKTAAQ.jpg" alt="" width="640" height="360"><b>Kid Songs</b></a>
+      <a class="games" href="#games"><img src="img/sat-lua-cang.jpg" alt="" width="1600" height="900"><b>Games</b></a>
+      <a class="softwares" href="#softwares"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="12" width="50" height="40" rx="5"/><path d="M7 23h50M24 32l-7 6 7 6M40 32l7 6-7 6"/></svg><b>Softwares</b></a>
+      <a class="mobile-apps" href="#mobile-apps"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6"/><path d="M28 50h8"/><path d="M25 17h5v5h-5zM35 17h5v5h-5zM25 28h5v5h-5zM35 28h5v5h-5z"/></svg><b>Mobile Apps</b></a>
+      <a class="ai-products" href="#ai-products"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 12c2 13 6 17 19 20-13 3-17 7-19 20-2-13-6-17-19-20 13-3 17-7 19-20z"/><path d="M49 8c1 6 3 8 8 9-5 1-7 3-8 9-1-6-3-8-8-9 5-1 7-3 8-9z"/></svg><b>Other AI Products</b></a>
     </div>
-  </section>
 
-  <!-- 2. VIDEOS -->
-  <section id="videos" class="alt" aria-labelledby="videos-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Videos</span>
-        <h2 id="videos-title">Our explainer videos, made with Claude Code</h2>
-        <p class="h2-vi" lang="vi">Video giải thích y khoa của chúng tôi, làm bằng Claude Code</p>
-        <p>A selection of our published medical explainer videos for patients, families and medical students. Every video is reviewed by a doctor.</p>
-        <p class="vi" lang="vi">Một số video giải thích y khoa đã phát hành của chúng tôi, dành cho bệnh nhân, gia đình và sinh viên y. Mọi video đều được bác sĩ kiểm duyệt.</p>
+    <section class="dai games" aria-labelledby="tc-games">
+      <div class="khung">
+      <div class="dau"><h2 id="tc-games">Sắt Lửa</h2><a class="nut" href="#games"><span class="vi">Xem tất cả</span><span class="en" lang="en">See all</span></a></div>
+      <a class="canh" href="https://game.livilavo.click/" target="_blank" rel="noopener"><img src="img/sat-lua-long-bien.jpg" alt="Xe đua gắn vũ khí dưới chân cầu Long Biên" width="1600" height="900" loading="lazy"><span class="sap"><span class="vi">Chơi ngay</span><span class="en" lang="en">Play now</span></span></a>
       </div>
-      <ul class="video-grid">
-        <li class="video-card">
-          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/K51wmm9kqfM" title="Ung thư gan cập nhật 2026: Chẩn đoán, điều trị mới nhất" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <h3 lang="vi">Ung thư gan cập nhật 2026: Chẩn đoán, điều trị mới nhất</h3>
-        </li>
-        <li class="video-card">
-          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/miQlnBgDOw8" title="Ung thư phổi cập nhật 2026: Chẩn đoán, điều trị mới nhất" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <h3 lang="vi">Ung thư phổi cập nhật 2026: Chẩn đoán, điều trị mới nhất</h3>
-        </li>
-        <li class="video-card">
-          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/WgwnVlsvY3A" title="Sau mổ ung thư tuyến giáp: Ăn gì, kiêng gì, uống thuốc, tập cổ ra sao?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <h3 lang="vi">Sau mổ ung thư tuyến giáp: Ăn gì, kiêng gì, uống thuốc, tập cổ ra sao?</h3>
-        </li>
-        <li class="video-card">
-          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/fWAAoabynuw" title="Đi đám ma về, ung thư sẽ tiến triển, tái phát? Kiểm chứng 16 luận điểm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <h3 lang="vi">Đi đám ma về, ung thư sẽ tiến triển, tái phát? Kiểm chứng 16 luận điểm</h3>
-        </li>
-        <li class="video-card">
-          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/_24DDblO1n4" title="Các yếu tố đông máu: chúng hoạt động thế nào?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <h3 lang="vi">Các yếu tố đông máu: chúng hoạt động thế nào?</h3>
-        </li>
-        <li class="video-card">
-          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/nDGduvPYncc" title="Thống kê y học dễ hiểu: 10 phút cho sinh viên y" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <h3 lang="vi">Thống kê y học dễ hiểu: 10 phút cho sinh viên y</h3>
-        </li>
-        <li class="video-card">
-          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/LBtxeX5-qAI" title="Lịch sử phẫu thuật tuyến giáp - Những thành tựu ngoạn mục" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <h3 lang="vi">Lịch sử phẫu thuật tuyến giáp - Những thành tựu ngoạn mục</h3>
-        </li>
-        <li class="video-card">
-          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/HE4ZK6GATss" title="Ung thư tuyến giáp: số liệu 2022 và những điểm cần biết" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <h3 lang="vi">Ung thư tuyến giáp: số liệu 2022 và những điểm cần biết</h3>
-        </li>
-      </ul>
-      <p class="channel-link">
-        <a class="btn yt big" href="https://www.youtube.com/@bsnguyendinhduy" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg>
-          <span><span lang="vi">Xem toàn bộ kênh</span> / See the full channel</span>
-          <span class="sr-only">(opens in a new tab)</span>
-        </a>
-      </p>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- 3. HOW IT WORKS -->
-  <section id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Process</span>
-        <h2 id="how-title">How it works</h2>
-        <p class="h2-vi" lang="vi">Cách hoạt động</p>
-        <p>Claude does the drafting. A doctor stays responsible for the medicine.</p>
-        <p class="vi" lang="vi">Claude soạn thảo, bác sĩ chịu trách nhiệm về nội dung y khoa.</p>
-      </div>
-      <ol class="steps">
-        <li class="step">
-          <h3>Script</h3>
-          <p class="t-vi" lang="vi">Kịch bản</p>
-          <p>Claude drafts a plain-language script on a medical topic, written for patients.</p>
-          <p class="vi" lang="vi">Claude viết kịch bản bằng ngôn ngữ dễ hiểu cho bệnh nhân.</p>
-        </li>
-        <li class="step">
-          <h3>Storyboard</h3>
-          <p class="t-vi" lang="vi">Phân cảnh</p>
-          <p>Claude breaks the script into scenes and describes what each one should show.</p>
-          <p class="vi" lang="vi">Claude chia kịch bản thành từng cảnh và mô tả hình ảnh cho mỗi cảnh.</p>
-        </li>
-        <li class="step">
-          <h3>Animation code</h3>
-          <p class="t-vi" lang="vi">Mã hoạt hình</p>
-          <p>Claude writes animation code (e.g. Remotion or Manim) to render the visuals.</p>
-          <p class="vi" lang="vi">Claude viết mã hoạt hình (như Remotion, Manim) để dựng hình ảnh.</p>
-        </li>
-        <li class="step review">
-          <span class="flag" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="none" stroke="#b45309" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <h3>Doctor review</h3>
-          <p class="t-vi" lang="vi">Bác sĩ kiểm duyệt</p>
-          <p>A doctor checks every script and scene for medical accuracy and corrects it.</p>
-          <p class="vi" lang="vi">Bác sĩ kiểm tra và chỉnh sửa từng kịch bản, từng cảnh cho chính xác.</p>
-        </li>
-        <li class="step">
-          <h3>Publish</h3>
-          <p class="t-vi" lang="vi">Phát hành</p>
-          <p>Only approved videos are published, in Vietnamese, for patients and families.</p>
-          <p class="vi" lang="vi">Chỉ video đã duyệt mới được phát hành, bằng tiếng Việt.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
+  <!-- ===== CARTOONS ===== -->
+  <div class="trang cartoons" id="cartoons">
+    <div class="mo-dau"><img class="nhom" src="img/mismatchies.jpg" alt="Nhân vật của The Mismatchies" width="2000" height="729"><div class="khung">
+      <h1>The Mismatchies <span class="sap"><span class="vi">Sắp ra mắt</span><span class="en" lang="en">Coming soon</span></span></h1>
+      <p class="nuts"><a class="nut dam" href="https://www.youtube.com/@themismatchies" target="_blank" rel="noopener"><span class="vi">Kênh YouTube</span><span class="en" lang="en">YouTube channel</span></a></p>
+    </div></div>
+  </div>
 
-  <!-- 4. WHY -->
-  <section id="why" class="alt" aria-labelledby="why-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Why</span>
-        <h2 id="why-title">Why Livilavo</h2>
-        <p class="h2-vi" lang="vi">Vì sao có Livilavo</p>
-        <p>A short visit is rarely enough time to explain a diagnosis well. A clear video patients can rewatch at home can help.</p>
-        <p class="vi" lang="vi">Một lần khám thường không đủ thời gian để giải thích kỹ về bệnh. Một video rõ ràng, xem lại được ở nhà, có thể giúp bệnh nhân hiểu hơn.</p>
-      </div>
-      <div class="why-grid">
-        <div class="why-item">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="#0f766e" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#0f766e"/></svg></div>
-          <h3>Easier to understand</h3>
-          <p class="t-vi" lang="vi">Dễ hiểu hơn</p>
-          <p>Pictures and simple words make conditions and treatments easier to follow than dense text.</p>
-          <p class="vi" lang="vi">Hình ảnh và lời lẽ đơn giản giúp hiểu bệnh và cách điều trị dễ hơn chữ viết dày đặc.</p>
-        </div>
-        <div class="why-item">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/></svg></div>
-          <h3>In Vietnamese</h3>
-          <p class="t-vi" lang="vi">Bằng tiếng Việt</p>
-          <p>Content is made for patients and families in Vietnam, in their own language.</p>
-          <p class="vi" lang="vi">Nội dung làm cho bệnh nhân và gia đình tại Việt Nam, bằng tiếng Việt.</p>
-        </div>
-        <div class="why-item">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="none" stroke="#0f766e" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>Doctor in the loop</h3>
-          <p class="t-vi" lang="vi">Luôn có bác sĩ kiểm duyệt</p>
-          <p>AI speeds up production, but nothing is published without a doctor's review.</p>
-          <p class="vi" lang="vi">AI giúp làm nhanh hơn, nhưng không gì được phát hành nếu chưa qua bác sĩ duyệt.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ===== KID SONGS ===== -->
+  <div class="trang kid-songs" id="kid-songs">
+    <div class="mo-dau"><div class="khung">
+      <h1>Kid Songs</h1>
+      <div class="the"><a href="https://www.youtube.com/watch?v=7QoEWnKTAAQ" data-yt="7QoEWnKTAAQ" target="_blank" rel="noopener">
+          <span class="hinh"><img src="img/yt/7QoEWnKTAAQ.jpg" alt="" width="640" height="360"></span>
+          <span class="ten" lang="en">My Little Puppy</span></a></div>
+    </div></div>
+  </div>
 
-  <!-- 5. STATUS -->
-  <section id="status" aria-labelledby="status-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Status</span>
-        <h2 id="status-title">Where we are</h2>
-        <p class="h2-vi" lang="vi">Chúng tôi đang ở đâu</p>
-        <p>Livilavo is early-stage, but the first videos are already out.</p>
-        <p class="vi" lang="vi">Livilavo đang ở giai đoạn đầu, nhưng những video đầu tiên đã được phát hành.</p>
+  <!-- ===== GAMES ===== -->
+  <div class="trang games" id="games">
+    <div class="mo-dau"><div class="khung">
+      <h1>Sắt Lửa</h1>
+      <p><span class="vi">Đấu xe gắn vũ khí, chơi một mình hoặc online, tối đa 8 xe một phòng.</span><span class="en" lang="en">Armed car combat, solo or online, up to 8 cars in a room.</span></p>
+      <p class="nuts"><a class="nut dam" href="https://game.livilavo.click/" target="_blank" rel="noopener"><span class="vi">Chơi ngay</span><span class="en" lang="en">Play now</span></a></p>
+    </div></div>
+    <div class="khung canh-game">
+      <figure><img src="img/sat-lua-cang.jpg" alt="" width="1600" height="900"><figcaption><span class="vi">Cảng bỏ hoang</span><span class="en" lang="en">Abandoned port</span></figcaption></figure>
+      <div class="doi">
+        <figure><img src="img/sat-lua-long-bien.jpg" alt="" width="1600" height="900" loading="lazy"><figcaption><span class="vi">Cầu Long Biên</span><span class="en" lang="en">Long Biên bridge</span></figcaption></figure>
+        <figure><img src="img/sat-lua-no.jpg" alt="" width="1600" height="900" loading="lazy"><figcaption><span class="vi">Chợ dưới chân cầu</span><span class="en" lang="en">Market under the bridge</span></figcaption></figure>
       </div>
-      <div class="status-box">
-        <div>
-          <h3>Status (2026)</h3>
-          <ul>
-            <li>Founded in 2026 by a medical doctor</li>
-            <li>Nearly 10 explainer videos already published on our <a href="https://youtube.com/@bsnguyendinhduy" target="_blank" rel="noopener">YouTube channel<span class="sr-only"> (opens in a new tab)</span></a>, made with Claude</li>
-            <li>Building a repeatable Claude workflow to produce more videos</li>
-          </ul>
-        </div>
-        <div class="vi" lang="vi">
-          <h3>Tình trạng (2026)</h3>
-          <ul>
-            <li>Thành lập năm 2026 bởi một bác sĩ</li>
-            <li>Đã phát hành gần 10 video giải thích trên <a href="https://youtube.com/@bsnguyendinhduy" target="_blank" rel="noopener">kênh YouTube<span class="sr-only"> (mở trong thẻ mới)</span></a>, làm bằng Claude</li>
-            <li>Đang xây dựng quy trình Claude để làm thêm video đều đặn</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note" role="note">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="#b45309" stroke-width="2"/><path d="M12 7v6" stroke="#b45309" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.3" fill="#b45309"/></svg>
-        <div>
-          <p>Videos are for general education and do not replace a consultation with your own doctor.</p>
-          <p class="vi" lang="vi">Video chỉ nhằm mục đích giáo dục sức khỏe, không thay thế việc khám và tư vấn với bác sĩ của bạn.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. FOUNDER -->
-  <section id="founder" class="alt" aria-labelledby="founder-title">
-    <div class="wrap">
-      <div class="founder-box">
-        <div class="avatar"><img src="img/founder.jpg" alt="Bác sĩ Nguyễn Đình Duy" width="120" height="120"></div>
-        <div>
-          <span class="tag">Founder <span class="vi" lang="vi">· Người sáng lập</span></span>
-          <h2 id="founder-title" lang="vi">Bác sĩ Nguyễn Đình Duy</h2>
-          <p>Livilavo is founded and medically reviewed by a practising doctor who already runs a medical education YouTube channel for patients and families, with explainer videos made with Claude.</p>
-          <p class="vi" lang="vi">Livilavo do một bác sĩ thành lập và trực tiếp kiểm duyệt nội dung y khoa. Bác sĩ đang có kênh YouTube giáo dục sức khỏe cho người bệnh và người nhà, với các video giải thích làm bằng Claude.</p>
-          <a class="btn yt" href="https://youtube.com/@bsnguyendinhduy" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg>
-            Watch our doctor-led medical videos on YouTube<span class="sr-only"> (opens in a new tab)</span>
-          </a>
-          <span class="btn-vi" lang="vi">Xem các video y khoa do bác sĩ thực hiện trên YouTube</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. CONTACT -->
-  <section id="contact" class="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Contact</span>
-        <h2 id="contact-title">Get in touch</h2>
-        <p class="h2-vi" lang="vi">Liên hệ với chúng tôi</p>
-        <p>Questions, ideas, or want to collaborate? Write to us.</p>
-        <p class="vi" lang="vi">Câu hỏi, góp ý hoặc muốn hợp tác? Hãy gửi email cho chúng tôi.</p>
-      </div>
-      <a class="mail" href="mailto:admin@livilavo.click">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
-        admin@livilavo.click
-      </a>
-    </div>
-  </section>
-</main>
-
-<!-- 8. FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <p>© 2026 Livilavo · Founder: <span lang="vi">Bác sĩ Nguyễn Đình Duy</span> · <a href="https://youtube.com/@bsnguyendinhduy" target="_blank" rel="noopener">Watch our doctor-led medical videos on YouTube<span class="sr-only"> (opens in a new tab)</span></a></p>
-        <p class="vi" lang="vi">Người sáng lập: Bác sĩ Nguyễn Đình Duy · Xem các video y khoa do bác sĩ thực hiện trên YouTube</p>
-      </div>
-      <div>
-        <p>Built with Claude · <a href="mailto:admin@livilavo.click">admin@livilavo.click</a></p>
-        <p class="vi" lang="vi">Được xây dựng cùng Claude</p>
-      </div>
-    </div>
-    <div class="credit">
-      <p>This website was built with Claude Opus 5.5.</p>
-      <p class="vi" lang="vi">Trang web này được dựng bằng Claude Opus 5.5.</p>
     </div>
   </div>
-</footer>
 
+  <!-- ===== SOFTWARES: chưa có sản phẩm ===== -->
+  <div class="trang softwares" id="softwares">
+    <div class="trong">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="12" width="50" height="40" rx="5"/><path d="M7 23h50M24 32l-7 6 7 6M40 32l7 6-7 6"/></svg>
+      <h1>Softwares</h1>
+      <p><span class="vi">Sắp ra mắt</span><span class="en" lang="en">Coming soon</span></p>
+    </div>
+  </div>
+
+  <!-- ===== MOBILE APPS: chưa có sản phẩm ===== -->
+  <div class="trang mobile-apps" id="mobile-apps">
+    <div class="trong">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6"/><path d="M28 50h8"/><path d="M25 17h5v5h-5zM35 17h5v5h-5zM25 28h5v5h-5zM35 28h5v5h-5z"/></svg>
+      <h1>Mobile Apps</h1>
+      <p><span class="vi">Sắp ra mắt</span><span class="en" lang="en">Coming soon</span></p>
+    </div>
+  </div>
+
+  <!-- ===== OTHER AI PRODUCTS: chưa có sản phẩm ===== -->
+  <div class="trang ai-products" id="ai-products">
+    <div class="trong">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 12c2 13 6 17 19 20-13 3-17 7-19 20-2-13-6-17-19-20 13-3 17-7 19-20z"/><path d="M49 8c1 6 3 8 8 9-5 1-7 3-8 9-1-6-3-8-8-9 5-1 7-3 8-9z"/></svg>
+      <h1>Other AI Products</h1>
+      <p><span class="vi">Sắp ra mắt</span><span class="en" lang="en">Coming soon</span></p>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="khung">
+    <div>
+      <h2><span class="vi">Liên hệ</span><span class="en" lang="en">Contact</span></h2>
+      <a class="thu" href="mailto:admin@livilavo.click">admin@livilavo.click</a>
+    </div>
+    <p>© 2026 Livilavo</p>
+  </div>
+</footer>
+<script src="js/site.js"></script>
 </body>
 </html>
