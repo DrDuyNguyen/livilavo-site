@@ -13,5 +13,5 @@ Web tĩnh, GitHub Pages phục vụ thẳng nhánh `main` (tên miền trong `CN
 - Kid Songs chỉ để bài hát tiếng Anh. Thêm video: chép một khối `class="the"`, đổi mã YouTube ở 3 chỗ, thêm ảnh bìa .jpg vào `img/yt/`.
 - `softwares`, `mobile-apps`, `ai-products` đang trống. Có sản phẩm thì thay khối `<div class="trong">` bằng nội dung, theo mẫu tab `games`.
 - Địa chỉ cũ (`#videos`, `#how`...) mở trang chủ.
-- Sắt Lửa: nút `Chơi ngay` mở `game.livilavo.click` (web riêng, không nằm trong kho này).
+- Thiết Xa: nút `Chơi ngay` mở `thietxa.livilavo.click` (web riêng, không nằm trong kho này).
 - Khôi phục trang cũ: hoàn tác lần gộp, hoặc lấy lại từ commit `cf209e5`.
